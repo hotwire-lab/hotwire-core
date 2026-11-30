@@ -197,4 +197,3 @@ mod tests {
         assert!(json.contains("\"base_url\":\"./firmware\""));
     }
 }
-

@@ -99,9 +99,7 @@ impl ToolId {
         match value.trim().to_ascii_lowercase().as_str() {
             "logic" | "logic-analyzer" | "logic_analyzer" | "la" => Some(ToolId::LogicAnalyzer),
             "scope" | "oscilloscope" => Some(ToolId::Oscilloscope),
-            "bench" | "mixed-signal" | "mixed_signal" | "mixed-signal-bench" => {
-                Some(ToolId::Bench)
-            }
+            "bench" | "mixed-signal" | "mixed_signal" | "mixed-signal-bench" => Some(ToolId::Bench),
             "sdr" | "software-defined-radio" | "software_defined_radio" => Some(ToolId::Sdr),
             "serial" | "serial-terminal" | "serial_terminal" | "uart" | "uart-bridge" => {
                 Some(ToolId::SerialTerminal)
@@ -719,4 +717,3 @@ mod tests {
         assert!(err.summary().contains("older than the required"));
     }
 }
-
