@@ -598,7 +598,7 @@ mod tests {
     }
 
     #[test]
-    fn validates_real_firmware_payloads_for_all_four_tools() {
+    fn validates_real_firmware_payloads_for_all_tools() {
         let scope = BoardIdentity::decode_capabilities(
             br#"{"board":"XIAO-ESP32-C6","firmware":"1.1.1-scope-c6","scope":true,"max_channels":3}"#,
         )
@@ -631,7 +631,7 @@ mod tests {
         assert!(siggen.validate(ToolId::SignalGenerator).is_ok());
 
         let bench = BoardIdentity::decode_capabilities(
-            br#"{"schema":2,"tool":"bench","bench":true,"board":"XIAO-ESP32-S3","firmware":"0.2.1-bench","channels":8,"analogChannels":4,"max_rate_hz":20000000}"#,
+            br#"{"schema":2,"tool":"bench","bench":true,"board":"XIAO-ESP32-S3","firmware":"0.2.3-bench","channels":8,"analogChannels":4,"max_rate_hz":20000000}"#,
         )
         .unwrap();
         assert_eq!(bench.chip, BoardChip::Esp32S3);
