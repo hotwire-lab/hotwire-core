@@ -43,7 +43,7 @@ Firmware emits a JSON object in `0x83`:
 Rules:
 
 - `schema` is `2` for current firmware; missing/`0` means legacy.
-- `tool` is one of `logic`, `scope`, `sdr`, `serial`, `siggen`.
+- `tool` is one of `logic`, `scope`, `bench`, `sdr`, `serial`, `siggen`.
 - Common keys use `snake_case`. Parsers also accept legacy camelCase (`maxRateHz`, `maxDepth`).
 - Unknown keys are preserved in `BoardIdentity::raw` and must be ignored by older apps.
 - Apps must clamp UI controls to the values reported by the connected board.
@@ -61,6 +61,7 @@ Rules:
 |---|---|---|---|
 | Logic Analyzer | `logic` | `1.2.1` | `HotWire_XIAO_ESP32S3.ino`, `...C6.ino` |
 | Oscilloscope | `scope` | `1.1.1` | `HotWire_Scope_XIAO_ESP32S3.ino`, `...C6.ino` |
+| Bench | `bench` | `0.2.0` | `HotWire_Bench_XIAO_ESP32S3.ino` (S3 only) |
 | SDR | `sdr` | `2.1.1` | `HotWire_SDR_XIAO_ESP32S3.ino`, `...C6.ino` |
 | Serial Terminal | `serial` | `1.1.1` | `HotWire_UART_XIAO_ESP32S3.ino`, `...C6.ino` |
 | Signal Generator | `siggen` | `1.1.1` | `HotWire_SigGen_XIAO_ESP32S3.ino`, `...C6.ino` |
