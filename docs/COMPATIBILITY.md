@@ -66,7 +66,9 @@ Rules:
 | Serial Terminal | `serial` | `1.1.1` | `HotWire_UART_XIAO_ESP32S3.ino`, `...C6.ino` |
 | Signal Generator | `siggen` | `1.1.1` | `HotWire_SigGen_XIAO_ESP32S3.ino`, `...C6.ino` |
 
-Minimum versions are defined once in `ToolId::min_firmware_version()`.
+Minimum versions are defined once in `ToolId::min_firmware_version()`. Bench
+analog threshold triggering additionally requires firmware `0.3.0` (the base
+Bench protocol remains compatible from `0.2.0`).
 
 ## Bootloader entry
 
