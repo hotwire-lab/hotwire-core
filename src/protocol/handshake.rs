@@ -631,7 +631,7 @@ mod tests {
         assert!(siggen.validate(ToolId::SignalGenerator).is_ok());
 
         let bench = BoardIdentity::decode_capabilities(
-            br#"{"schema":2,"tool":"bench","bench":true,"board":"XIAO-ESP32-S3","firmware":"0.3.0-bench","channels":8,"analogChannels":4,"max_rate_hz":20000000}"#,
+            br#"{"schema":2,"tool":"bench","bench":true,"board":"XIAO-ESP32-S3","firmware":"0.3.1-bench","channels":8,"analogChannels":4,"max_rate_hz":20000000}"#,
         )
         .unwrap();
         assert_eq!(bench.chip, BoardChip::Esp32S3);
