@@ -2,7 +2,7 @@
 
 ## Version policy
 
-- `hotwire-core` uses semver tags (`v0.6.0`).
+- `hotwire-core` uses semver tags (`vMAJOR.MINOR.PATCH`, e.g. `v0.7.1`).
 - Apps pin an exact core tag in `Cargo.toml` and commit `Cargo.lock`.
 - Firmware versions use `major.minor.patch[-tool[-chip]]` and must be >=
   `ToolId::min_firmware_version()`.
@@ -29,6 +29,9 @@ git tag vX.Y.Z && git push origin vX.Y.Z
 ```bash
 python .github-org/scripts/bump_core.py --version vX.Y.Z
 ```
+
+The bump script updates the `Cargo.toml` pin, `Cargo.lock` and README core
+version in all six apps (including Bench).
 
 Then in each app:
 
@@ -77,7 +80,7 @@ python .github-org/scripts/verify_suite.py .
 ## 5. Push order
 
 1. `hotwire-core` + tag
-2. Apps (all five)
+2. Apps (all six, including Bench)
 3. `.github-org` (workflows/scripts)
 4. `hotwire-lab.github.io`
 5. Verify GitHub Actions deploys for every repo.
